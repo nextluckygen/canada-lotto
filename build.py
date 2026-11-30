@@ -187,7 +187,7 @@ GAMES = {
         "path": "/lotto-max-results.html",
         "N": 52, "k": 7, "low_max": 26, "price": 6,
         "draw_weekdays": (1, 4), "draw_days": "Tuesday and Friday",
-        "official": "https://www.wclc.com/winning-numbers/lotto-max-extra.htm",
+        "official": "https://lottospot.ca/draw-games/results#1",
         "guide": "/lotto-max-maxmillions-explained.html",
         "badge": "badge-max", "card": "card-max", "gcard": "gcard-max", "hero": "hero-max",
         # Number range changed twice. Statistics are only ever computed inside one era.
@@ -205,7 +205,7 @@ GAMES = {
         "path": "/lotto-649-results.html",
         "N": 49, "k": 6, "low_max": 24, "price": 3,
         "draw_weekdays": (2, 5), "draw_days": "Wednesday and Saturday",
-        "official": "https://www.wclc.com/winning-numbers/lotto-649-extra.htm",
+        "official": "https://lottospot.ca/draw-games/results#2",
         "guide": "/lotto-649-gold-ball-explained.html",
         "badge": "badge-649", "card": "card-649", "gcard": "gcard-649", "hero": "hero-649",
         "eras": [
@@ -1356,7 +1356,7 @@ def render_index(history, prep, today, jhist):
   <section class="card card-violet prose-lh" aria-labelledby="about-h">
     <h2 id="about-h">About lottohelper.ca and how this site works</h2>
     <p>lottohelper.ca is an independent, unofficial reference run from British Columbia. It keeps a complete archive of published Lotto 6/49 results since the first draw on June 12, 1982 and Lotto Max results since its launch on September 25, 2009, and explains how the games, prizes, claims and odds really work — without selling tickets or pretending to predict the next draw.</p>
-    <p>A small script runs every night after midnight Pacific time. It reads the official winning numbers published by the Western Canada Lottery Corporation, checks that each draw date falls on the right weekday and that the right count of numbers is present, and only then updates this page, the two results archives and the data behind the tools. If anything fails a check, yesterday's verified data stays in place — figures are never guessed. Older draws were added in October 2026 from Loto-Québec's and WCLC's public results and cross-checked against each other. Jackpot amounts for upcoming draws are the ones WCLC advertises and can change; your provincial lottery has the final word.</p>
+    <p>A small script runs every night after midnight Pacific time. It reads the official winning numbers published by the Western Canada Lottery Corporation on its Lotto Spot site (lottospot.ca, which replaced wclc.com's results pages in November 2026), checks that each draw date falls on the right weekday and that the right count of numbers is present, and only then updates this page, the two results archives and the data behind the tools. If anything fails a check, yesterday's verified data stays in place — figures are never guessed. Older draws were added in October 2026 from Loto-Québec's and WCLC's public results and cross-checked against each other. Jackpot amounts for upcoming draws are the ones WCLC advertises and can change; your provincial lottery has the final word.</p>
     <p>Hot, warm and cold labels describe the past only. Every number has exactly the same chance in every draw, which is why the generator above is labelled as entertainment and why our <a href="/hot-cold-explained.html">hot and cold guide</a> explains what the charts can and cannot tell you. Play for fun, within a budget — see <a href="/responsible-play.html">responsible play</a>.</p>
     <p>We are not affiliated with BCLC, WCLC, OLG, Loto-Québec, Atlantic Lottery or the Interprovincial Lottery Corporation. Game names belong to their owners and are used only to identify the draws. Questions or corrections: see the <a href="/contact.html">contact page</a> or read more <a href="/about.html">about the project</a>.</p>
   </section>
@@ -1541,11 +1541,11 @@ def archive_about(game_key, prep, history):
         return f"""<h2>About Lotto Max and this archive</h2>
 <p>Lotto Max is drawn every Tuesday and Friday at about {draw_cutoff_phrase()}. Since April 14, 2026, a $6 play gives you four selections of seven numbers from 1 to 52: you choose one line (or take a Quick Pick) and the terminal adds three Quick Pick lines. Seven main numbers and a bonus number are drawn. Matching all seven on one line wins or shares the main jackpot, which starts at $10 million and is capped at $90 million. Every draw also has $100,000 MaxPlus prizes, and once the jackpot passes $50 million there are $1 million MaxMillions prizes as well. The full mechanics are in our <a href="/lotto-max-maxmillions-explained.html">Lotto Max and MaxMillions guide</a>.</p>
 <p>This archive holds all <strong>{total:,}</strong> Lotto Max draws since the first one on {first}. The number range has changed twice: {counts["r49"]} draws used 1–49 (2009–2019), {counts["r50"]} used 1–50 (May 2019 – April 2026) and {counts["r52"]} so far use 1–52. Because a bigger range lowers every number's share, the statistics below never mix formats: the default view is the current 1–52 format, and the older eras have their own clearly labelled tabs.</p>
-<p>How it is built: draws since October 2025 come from the Western Canada Lottery Corporation's public winning-number pages and are added automatically after each draw night, once the date, weekday and count of numbers pass validation. Older draws were added in October 2026 from Loto-Québec's public results archive and cross-checked against WCLC's draw numbering. The jackpot column shows the jackpot WCLC advertised for that draw; it was only recorded from October 2026, so earlier rows show a dash. Always confirm a ticket with <a href="{GAMES[game_key]["official"]}" rel="noopener">WCLC</a> or your own provincial lottery.</p>"""
+<p>How it is built: draws since October 2025 come from the Western Canada Lottery Corporation's public winning numbers (wclc.com until November 2026, now its Lotto Spot site) and are added automatically after each draw night, once the date, weekday and count of numbers pass validation. Older draws were added in October 2026 from Loto-Québec's public results archive and cross-checked against WCLC's draw numbering. The jackpot column shows the jackpot WCLC advertised for that draw; it was only recorded from October 2026, so earlier rows show a dash. Always confirm a ticket with <a href="{GAMES[game_key]["official"]}" rel="noopener">WCLC</a> or your own provincial lottery.</p>"""
     return f"""<h2>About Lotto 6/49 and this archive</h2>
 <p>Lotto 6/49 is drawn every Wednesday and Saturday at about {draw_cutoff_phrase()}. A $3 play has two parts. In the Classic Draw you pick six numbers from 1 to 49; matching all six wins or shares a fixed $5 million jackpot, and the smallest prize, a Free Play, starts at two matching numbers. Each play also carries a 10-digit Gold Ball number. One Gold Ball number is drawn every time, so somebody always wins either the guaranteed $1 million (white ball) or the Gold Ball jackpot (gold ball), which starts at $10 million and grows by $2 million after every white ball. Our <a href="/lotto-649-gold-ball-explained.html">Gold Ball guide</a> explains the drum and the odds.</p>
 <p>This archive holds all <strong>{total:,}</strong> Lotto 6/49 draws since the very first one on {first}. The main numbers have always been drawn from 1 to 49, so statistics can use the whole history; the window picker lets you compare the last 10, 50 or 100 draws with the full record.</p>
-<p>How it is built: draws since October 2025 come from the Western Canada Lottery Corporation's public winning-number pages and are added automatically after each draw night, once the date, weekday and numbers pass validation. Older draws were added in October 2026 from Loto-Québec's public results archive and cross-checked against WCLC. Gold Ball results are shown where they were published with the draw (August 2026 onward). Confirm any ticket with <a href="{GAMES[game_key]["official"]}" rel="noopener">WCLC</a> or your provincial lottery.</p>"""
+<p>How it is built: draws since October 2025 come from the Western Canada Lottery Corporation's public winning numbers (wclc.com until November 2026, now its Lotto Spot site) and are added automatically after each draw night, once the date, weekday and numbers pass validation. Older draws were added in October 2026 from Loto-Québec's public results archive and cross-checked against WCLC. Gold Ball results are shown where they were published with the draw (August 2026 onward). Confirm any ticket with <a href="{GAMES[game_key]["official"]}" rel="noopener">WCLC</a> or your provincial lottery.</p>"""
 
 
 def archive_commentary(game_key, prep, history, jhist):
@@ -2001,7 +2001,7 @@ def data_json(game_key, prep):
     return json.dumps({
         "game": game_key, "name": cfg["name"], "k": cfg["k"],
         "eras": [{"N": e["N"], "start": e["start"], "end": e["end"], "label": e["label"]} for e in cfg["eras"]],
-        "sources": "WCLC (wclc.com) and Loto-Québec (lotoquebec.com) published results; compiled by lottohelper.ca",
+        "sources": "WCLC (wclc.com, now lottospot.ca) and Loto-Québec (lotoquebec.com) published results; compiled by lottohelper.ca",
         "draws": draws,
     }, separators=(",", ":"))
 

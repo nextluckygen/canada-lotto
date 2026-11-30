@@ -3,7 +3,7 @@ import os
 import re
 import sys
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 
@@ -22,7 +22,7 @@ import build  # 정적 사이트 렌더러 (build.py)
 #   - 추천 번호/셔플 번호 생성기는 제거했다. 이 사이트는 예측 서비스가 아니다.
 #
 # 사용법:
-#   python main.py              # WCLC에서 결과를 가져와 히스토리 갱신 후 사이트 빌드
+#   python main.py              # Lotto Spot(WCLC) 공개 JSON에서 결과를 가져와 히스토리 갱신 후 사이트 빌드
 #   python main.py --build-only # 네트워크 없이 기존 draw_history.json으로 사이트만 빌드
 # ==========================================
 
@@ -79,6 +79,160 @@ def fetch_text(url):
     with urllib.request.urlopen(req, timeout=15) as res:
         raw_html = res.read().decode("utf-8", errors="ignore")
     return html_to_text(raw_html)
+
+
+# ==========================================
+# 1b. Lotto Spot (WCLC) 공개 JSON — 2026-11-30부터 1순위 소스
+#     WCLC가 wclc.com을 lottospot.ca로 옮기면서 예전 결과 페이지는 전부
+#     lottospot.ca의 JavaScript 앱으로 리다이렉트된다. 그 앱이 직접 부르는
+#     공개 JSON API를 그대로 읽는다 (로그인 불필요).
+#       - POST /api/gamedata/get-draw-results-history  (최근 회차 여러 개)
+#       - GET  /api/gamedata/get-all-draw-games        (최신 회차 1개 + 다음 회차 잭팟)
+#     DrawDate는 UTC(예: 2026-11-28T04:00Z = 금요일 밤 추첨)라서
+#     고정 UTC-6(Regina, 서머타임 없음)으로 바꿔 추첨일(현지 날짜)을 얻는다.
+# ==========================================
+LOTTOSPOT_BASE = "https://lottospot.ca"
+LOTTOSPOT_GAMES = {"lotto_max": "WCL_LMAX", "lotto_649": "WCL_L649"}
+_DRAW_TZ = timezone(timedelta(hours=-6))
+_BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+               "(KHTML, like Gecko) Chrome/130.0 Safari/537.36")
+
+
+def fetch_json(url, body=None):
+    headers = {"User-Agent": _BROWSER_UA, "Accept": "application/json"}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers, method="POST" if data else "GET")
+    with urllib.request.urlopen(req, timeout=20) as res:
+        raw = res.read().decode("utf-8", errors="ignore")
+    try:
+        return json.loads(raw)
+    except ValueError:
+        raise ScrapeError(f"Lotto Spot: non-JSON response from {url}: {raw[:120]!r}")
+
+
+def lottospot_draw_date(value):
+    """'2026-11-28T04:00:00.0000000' / '...+00:00' (UTC) -> 'Friday, November 27, 2026'"""
+    m = re.match(r"(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})", str(value or ""))
+    if not m:
+        raise ScrapeError(f"Lotto Spot: unexpected DrawDate {value!r}")
+    utc_dt = datetime.strptime(f"{m.group(1)} {m.group(2)}:{m.group(3)}", "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+    return utc_dt.astimezone(_DRAW_TZ).strftime("%A, %B %d, %Y")
+
+
+def lottospot_record(game_key, raw):
+    """Lotto Spot DetailedDrawResults 항목 1개 -> draw_history 레코드. 이상하면 ScrapeError."""
+    date_str = lottospot_draw_date(raw.get("DrawDate"))
+    try:
+        values = [int(x) for x in str(raw.get("DrawResults", "")).split(",") if x.strip()]
+    except ValueError:
+        raise ScrapeError(f"Lotto Spot: non-numeric DrawResults {raw.get('DrawResults')!r}")
+    n_main, top = (7, 52) if game_key == "lotto_max" else (6, 49)
+    if len(values) != n_main + 1:
+        raise ScrapeError(f"Lotto Spot {game_key}: expected {n_main}+1 numbers, got {values}")
+    main_nums, bonus = values[:n_main], values[n_main]
+    if (len(set(main_nums)) != n_main or bonus in main_nums
+            or not all(1 <= n <= top for n in values)):
+        raise ScrapeError(f"Lotto Spot {game_key}: malformed numbers {values}")
+    rec = {"date": date_str, "numbers": sorted(main_nums), "bonus": bonus}
+    if game_key == "lotto_649":
+        for prop in raw.get("DrawExtendedProperties") or []:
+            if prop.get("PropertyName") != "GoldBallDrawResults":
+                continue
+            res = (prop.get("PropertyValue") or {}).get("Result") or {}
+            label = res.get("GoldBallDrawnLabel")
+            if label not in ("White", "Gold"):
+                label = "Gold" if res.get("GoldBallDrawn") is True else ("White" if res.get("GoldBallDrawn") is False else None)
+            if label:
+                gb = {"ball": label}
+                try:
+                    gb["prize"] = int(float(res.get("PrizeValue")))
+                except (TypeError, ValueError):
+                    pass
+                rec["gold_ball"] = gb
+    return rec
+
+
+def lottospot_fetch_draws(game_key, today_dt, all_games=None):
+    """최근 회차 리스트(오래된 -> 최신). history API 실패 시 get-all-draw-games로 대체."""
+    gname = LOTTOSPOT_GAMES[game_key]
+    raws, errors = [], []
+    try:
+        end = datetime.now(timezone.utc)
+        start = end - timedelta(days=21)
+        payload = fetch_json(LOTTOSPOT_BASE + "/api/gamedata/get-draw-results-history", {
+            "GlobalGameName": gname,
+            "StartDate": start.strftime("%Y-%m-%dT00:00:00.000Z"),
+            "EndDate": end.strftime("%Y-%m-%dT23:59:59.999Z"),
+            "PageSize": 20, "StartPage": 1,
+        })
+        raws = payload.get("DetailedDrawResults") or []
+    except Exception as e:
+        errors.append(f"history: {e}")
+    if not raws and all_games is not None:
+        for g in all_games:
+            if g.get("GlobalGameName") == gname:
+                raws = g.get("DetailedDrawResults") or []
+    if not raws:
+        raise ScrapeError(f"Lotto Spot {game_key}: no draw results ({'; '.join(errors) or 'empty'})")
+    weekdays = (1, 4) if game_key == "lotto_max" else (2, 5)
+    draws = {}
+    for raw in raws:
+        if raw.get("GlobalGameName") not in (None, gname):
+            continue
+        try:
+            rec = lottospot_record(game_key, raw)
+        except ScrapeError as e:
+            print(f"[WARN] skipping one {game_key} draw: {e}", file=sys.stderr)
+            continue
+        dt = parse_draw_date(rec["date"])
+        if dt.weekday() in weekdays and dt.date() <= today_dt.date():
+            draws[iso_date(rec["date"])] = rec
+    if not draws:
+        raise ScrapeError(f"Lotto Spot {game_key}: no valid draws in response")
+    ordered = [draws[k] for k in sorted(draws)]
+    # 최신 회차는 예전과 같이 엄격하게 검증 (7일 이내 + 추첨 요일)
+    validate_draw_date(parse_draw_date(ordered[-1]["date"]), today_dt, expected_weekdays=list(weekdays))
+    return ordered
+
+
+def lottospot_jackpots(all_games, today_dt):
+    """get-all-draw-games 응답에서 다음 회차 잭팟(Lotto Max, 6/49 Gold Ball)을 읽는다."""
+    def details(gname):
+        for g in all_games or []:
+            if g.get("GlobalGameName") == gname:
+                for key in ("ExternalDataEve", "ExternalDataDay"):
+                    lst = (((g.get(key) or {}).get("JackpotResults") or {}).get("JackpotDetails")) or []
+                    if lst:
+                        return lst[0]
+        raise ScrapeError(f"Lotto Spot: no jackpot details for {gname}")
+
+    mx = details("WCL_LMAX")
+    max_next = lottospot_draw_date(mx.get("NextDrawDate"))
+    max_amount = int(float(mx.get("JackpotAmount")))
+    if max_amount % 1_000_000:
+        raise ScrapeError(f"Lotto Spot: Lotto Max jackpot not whole millions: {max_amount}")
+    nj = (mx.get("CustomData") or {}).get("NextJackpotLottoMax") or {}
+    maxplus = nj.get("MaxplusDraws")
+    maxmillions = nj.get("MaxmillionDraws")
+
+    gb = details("WCL_L649")
+    gb_next = lottospot_draw_date(gb.get("NextDrawDate"))
+    gbr = (gb.get("CustomData") or {}).get("GoldBallDrawResults") or {}
+    gb_amount = int(float(gbr.get("PrizeValue")))
+    balls = int(gbr.get("WhiteBallsRemaining")) + int(gbr.get("GoldBallsRemaining"))
+    if gb_amount % 1_000_000:
+        raise ScrapeError(f"Lotto Spot: Gold Ball jackpot not whole millions: {gb_amount}")
+
+    # 기존 검증 로직(날짜/요일/범위)을 그대로 재사용하기 위해 예전 티커 텍스트 형태로 맞춘다.
+    ticker = (f"GOLD BALL JACKPOT ${gb_amount // 1_000_000} Million {balls} Balls Remaining {gb_next} "
+              f"${max_amount // 1_000_000} Million "
+              + (f"{int(maxmillions)} x $1 Million Prize " if maxmillions else "")
+              + (f"{int(maxplus)} x $100,000 " if maxplus is not None else "")
+              + max_next)
+    return fetch_home_jackpots(ticker, today_dt)
 
 
 # ==========================================
@@ -475,41 +629,65 @@ def fetch_home_jackpots(text, today_dt):
 # ==========================================
 # 6. 메인 실행
 # ==========================================
-def scrape_and_update(history, today_dt):
-    """WCLC에서 결과/잭팟 티커를 가져와 history를 갱신한다. (max_error, l649_error) 반환."""
-    max_error = l649_error = None
-
-    try:
-        max_text = fetch_text(WCLC_MAX_URL)
-        latest = parse_max(max_text, today_dt)  # 최신 회차는 엄격하게 검증
-        draws = parse_max_all(max_text, today_dt)
+def _scrape_wclc_legacy(game_key, today_dt):
+    """예전 wclc.com 인쇄용 결과 페이지 (2026-11 이후 lottospot.ca로 리다이렉트됨 — 마지막 대체 수단)."""
+    if game_key == "lotto_max":
+        text = fetch_text(WCLC_MAX_URL)
+        latest = parse_max(text, today_dt)
+        draws = parse_max_all(text, today_dt)
         if not any(iso_date(d["date"]) == iso_date(latest["draw_date"]) for d in draws):
             draws.append({"date": latest["draw_date"], "numbers": latest["winning_numbers"], "bonus": latest["bonus"]})
-        for d in draws:
-            upsert_draw(history, "lotto_max", d)
-        print(f"[INFO] Lotto Max OK — latest {latest['draw_date']}, {len(draws)} draws seen on page")
-    except Exception as e:
-        max_error = str(e)
-        print(f"[WARN] Lotto Max scrape/validation failed: {max_error}", file=sys.stderr)
-
-    try:
-        l649_text = fetch_text(WCLC_649_URL)
-        latest = parse_649(l649_text, today_dt)
-        draws = parse_649_all(l649_text, today_dt)
+    else:
+        text = fetch_text(WCLC_649_URL)
+        latest = parse_649(text, today_dt)
+        draws = parse_649_all(text, today_dt)
         if not any(iso_date(d["date"]) == iso_date(latest["draw_date"]) for d in draws):
             draws.append({"date": latest["draw_date"], "numbers": latest["winning_numbers"], "bonus": latest["bonus"],
                           "gold_ball": {"ball": latest["latest_ball_outcome"]}})
-        for d in draws:
-            upsert_draw(history, "lotto_649", d)
-        print(f"[INFO] Lotto 6/49 OK — latest {latest['draw_date']}, {len(draws)} draws seen on page")
-    except Exception as e:
-        l649_error = str(e)
-        print(f"[WARN] Lotto 6/49 scrape/validation failed: {l649_error}", file=sys.stderr)
+    return sorted(draws, key=lambda d: iso_date(d["date"]))
 
-    # 다음 회차 잭팟 티커 (실패해도 결과 데이터에는 영향 없음 — 금액을 지어내지 않는다)
+
+def scrape_and_update(history, today_dt):
+    """Lotto Spot(WCLC) 공개 JSON에서 결과/잭팟을 가져와 history를 갱신한다.
+    소스 순서: Lotto Spot history API -> Lotto Spot game list -> 예전 wclc.com 페이지.
+    (max_error, l649_error) 반환."""
+    errors = {"lotto_max": None, "lotto_649": None}
+    labels = {"lotto_max": "Lotto Max", "lotto_649": "Lotto 6/49"}
+
+    all_games = None
     try:
-        home_text = fetch_text(WCLC_HOME_URL)
-        jp = fetch_home_jackpots(home_text, today_dt)
+        all_games = fetch_json(LOTTOSPOT_BASE + "/api/gamedata/get-all-draw-games?")
+        if not isinstance(all_games, list):
+            raise ScrapeError(f"Lotto Spot: unexpected game list type {type(all_games).__name__}")
+    except Exception as e:
+        all_games = None
+        print(f"[WARN] Lotto Spot game list failed: {e}", file=sys.stderr)
+
+    for game_key in ("lotto_max", "lotto_649"):
+        tried = []
+        sources = [("Lotto Spot", lambda gk=game_key: lottospot_fetch_draws(gk, today_dt, all_games)),
+                   ("wclc.com (legacy)", lambda gk=game_key: _scrape_wclc_legacy(gk, today_dt))]
+        for name, fn in sources:
+            try:
+                draws = fn()
+                for d in draws:
+                    upsert_draw(history, game_key, d)
+                latest = draws[-1]
+                print(f"[INFO] {labels[game_key]} OK via {name} — latest {latest['date']}: "
+                      f"{latest['numbers']} bonus {latest['bonus']} ({len(draws)} draws seen)")
+                break
+            except Exception as e:
+                tried.append(f"{name}: {e}")
+        else:
+            errors[game_key] = " | ".join(tried)
+            print(f"[WARN] {labels[game_key]} scrape/validation failed: {errors[game_key]}", file=sys.stderr)
+
+    # 다음 회차 잭팟 (실패해도 결과 데이터에는 영향 없음 — 금액을 지어내지 않는다)
+    try:
+        if all_games is not None:
+            jp = lottospot_jackpots(all_games, today_dt)
+        else:
+            jp = fetch_home_jackpots(fetch_text(WCLC_HOME_URL), today_dt)
         history["upcoming"] = {
             "lotto_max": {
                 "date": iso_date(jp["max_next_draw"]),
@@ -525,12 +703,12 @@ def scrape_and_update(history, today_dt):
                 "fetched": today_dt.strftime("%Y-%m-%d"),
             },
         }
-        print(f"[INFO] Jackpot ticker OK — Max {jp['max_next_draw']}: ${jp['max_jackpot']:,}; "
+        print(f"[INFO] Jackpots OK — Max {jp['max_next_draw']}: ${jp['max_jackpot']:,}; "
               f"Gold Ball {jp['gold_ball_next_draw']}: ${jp['gold_ball_jackpot']:,}")
     except Exception as e:
-        print(f"[WARN] WCLC jackpot ticker scrape/validation failed (non-fatal): {e}", file=sys.stderr)
+        print(f"[WARN] Jackpot scrape/validation failed (non-fatal): {e}", file=sys.stderr)
 
-    return max_error, l649_error
+    return errors["lotto_max"], errors["lotto_649"]
 
 
 def main():
