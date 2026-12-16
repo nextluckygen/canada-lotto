@@ -1,138 +1,134 @@
 {
   "/": {
     "date": "2026-12-15",
-    "sha256": "42f3ddb67bf81315352e923c5cf46463d0d77e44f99b1a6df7978578daedac3f"
+    "sha256": "eeb27f85040b90f998023277bd7e26a9dd14da5cbb51f08e7c93c67a3cdd87dd"
   },
   "/about.html": {
-    "date": "2026-12-13",
-    "sha256": "0163e467289e37237b67a0069f47f9cc829e3c7ac806a422d2c81a6706f2525f"
+    "date": "2026-12-15",
+    "sha256": "19a08703c3b0559f6cfd372e3c7f3b2c8562b0454fb820c5123cc5a69d25694c"
   },
   "/are-lottery-winnings-taxed-canada.html": {
-    "date": "2026-12-13",
-    "sha256": "47c51d85173b5052a3904f73cdc45b26b05df118cc9cd9607d234fd8a48941c4"
+    "date": "2026-12-15",
+    "sha256": "e4a09abb57ca9e04c15cbade1fed0462b2cb35dbc7cb8f829e8faa10b3650b5a"
   },
   "/biggest-canadian-lottery-wins.html": {
-    "date": "2026-12-13",
-    "sha256": "8e83878532c42a760c79be99eea5b52b463fe9441eb1da60f5c5c6e019e7a4e4"
+    "date": "2026-12-15",
+    "sha256": "3477c9c27875431cfa2b5f7a8779823ccd8ff1b28ee92ee8c78460f248c69589"
   },
   "/buy-lottery-tickets-online-canada.html": {
-    "date": "2026-12-13",
-    "sha256": "cc4d0d4cbce658d6a5adb721ad60933c5a5ba10bf562b19a0caf5af44127036e"
+    "date": "2026-12-15",
+    "sha256": "9e6cbed8f262dd5342276d82ef6a86bf5a867fa3cdda782ee6ea3c6cb1abe2cd"
   },
   "/check-my-numbers.html": {
-    "date": "2026-12-13",
-    "sha256": "7788fcabac9ce12e6a6a63c6a716ec035a3632c5c6b6bcf78b1d084e4235d0bf"
+    "date": "2026-12-15",
+    "sha256": "32b6c3a466e02db12671ddce19194c164e04189d58e53789a48a320a8390627a"
   },
   "/contact.html": {
-    "date": "2026-12-13",
-    "sha256": "d98f2f386de4b1cb2420830ebd99338985e2795d651bae8e2205c149e5c92d36"
+    "date": "2026-12-15",
+    "sha256": "4ff03ca16d15cd1022de996c65fcd41e6086d87dfe36f268fb840c5a796b5e5b"
   },
   "/disclaimer.html": {
-    "date": "2026-12-13",
-    "sha256": "f85b937f893b21dece0abc9ca989a87216a0dd025c5d4dfc71f59f0dce4c09a1"
+    "date": "2026-12-15",
+    "sha256": "14ee5eff4ba53c9043ebc3212d339e639324efe05f0acbd174b926eb7877d832"
   },
   "/editorial-policy.html": {
-    "date": "2026-12-13",
-    "sha256": "c0c6e12922155e41815f2dc8fd4ad8f1deb65e251e6fb27c2ce3d15de575b129"
+    "date": "2026-12-15",
+    "sha256": "d4a579cbb445604715bc71d153893e6233efe478ba6ed78183eb5066aa663f1a"
   },
   "/extra-and-encore-explained.html": {
-    "date": "2026-12-13",
-    "sha256": "bf62aa3993c26a46ce2192d4722d0cf0028424330b17d4f0baa918f466e40143"
+    "date": "2026-12-15",
+    "sha256": "f3f610540f7cf3e976e4ba15d8794f9a30f6835d3d9a9309cf414e2d41d3b5be"
   },
   "/first-30-days-after-lottery-win-canada.html": {
-    "date": "2026-12-13",
-    "sha256": "dcb8179313930c8e633097c27b3d0892649e0552d210a9f2d94fbff9d1e36e17"
+    "date": "2026-12-15",
+    "sha256": "6966db4f598ff4786572fdfb1c12295c27287510ecc710b01d0f2b0db862eaf5"
   },
   "/guides.html": {
-    "date": "2026-12-13",
-    "sha256": "421362a88599b7305d20ea3c41ac215d612339950e081dfbe0d0c555852e8b0d"
+    "date": "2026-12-15",
+    "sha256": "415ca769f56410442494837a656b0b6b024a8a1867e6fd93884579f6b014a0da"
   },
   "/hot-cold-explained.html": {
-    "date": "2026-12-13",
-    "sha256": "883978993ba87518133cfcfdccc2e9dd025040e1410d5c9beaac727c46ab1802"
-  },
-  "/how-canada-lotto-works.html": {
-    "date": "2026-12-13",
-    "sha256": "91d4c6e015ce82b68144df07e549da77643fa7ef5168f3bebc360c58c2f759de"
+    "date": "2026-12-15",
+    "sha256": "3c66c3a18340828f56990fa4271ad04266773acb33db022b3057348cc051f7ea"
   },
   "/how-lottery-draws-are-audited-canada.html": {
-    "date": "2026-12-13",
-    "sha256": "ba7c493fc16a3a414db70fd020dc7fa2a1ba5ea42222bf74f64c4267ce31f713"
+    "date": "2026-12-15",
+    "sha256": "eecc75d5bb22aa716c3d1068008f725ff343110c595c9acedd7c6d7dd4998cbb"
   },
   "/how-to-claim-lottery-prize-bc.html": {
-    "date": "2026-12-13",
-    "sha256": "5177520da31dd444db7995312c800dd84909c4d85eed17abfcbc7d45cc579418"
+    "date": "2026-12-15",
+    "sha256": "fc6820b3da66e2916253bf43d06ca8b25350aa8704f945d67387d35b988ae488"
   },
   "/how-to-claim-lottery-prize-by-province.html": {
-    "date": "2026-12-13",
-    "sha256": "9b5fb8131bb73837a052bc56a5a6ef01598b94d6dd6ad9ae5ef9c3c1b7f3d9d6"
+    "date": "2026-12-15",
+    "sha256": "92505fec5d2c1cd2846cc7b228ada83ebf3185095b277c73fec5c6058b90862f"
   },
   "/lottery-pools-canada.html": {
-    "date": "2026-12-13",
-    "sha256": "94c537a056de4a14f0359f0a81534f00ae6f6b06a938f8ab3b2fed3e33b01a93"
+    "date": "2026-12-15",
+    "sha256": "d6c596c49800de2bffb2858aabbce7830c4b635eb9cc71f3fdc303c8bfd55efa"
   },
   "/lottery-scams-canada.html": {
-    "date": "2026-12-13",
-    "sha256": "6da5317d44105904e62a663ce6fb3e7b52f94d698ba5eec74ca69630111ec3aa"
+    "date": "2026-12-15",
+    "sha256": "5ba49a4ade2b17fc101baf1b5a3642119e672314899986dd238d5360d587c668"
   },
   "/lotto-649-gold-ball-explained.html": {
-    "date": "2026-12-13",
-    "sha256": "f18934d9b68cba3ce560838a0b8cf2453850cd64b7c4ba3cb9047621b6e65b97"
+    "date": "2026-12-15",
+    "sha256": "09a472954e4fa1671075a0fe55ebb2ab2a64257d3ab6f7ec4d8ef9e8adb5f3fd"
   },
   "/lotto-649-results.html": {
     "date": "2026-12-15",
-    "sha256": "bd479cb30efe384d6e0ddc5e016ccb34230a3c66d4a6b32b1cfe71ec76c4675a"
+    "sha256": "8eeae97fac8168ce82eb70a9a0c8852d9f10134389ba8557879089a2ae4f0142"
   },
   "/lotto-history-by-the-numbers.html": {
-    "date": "2026-12-13",
-    "sha256": "5513ac26dffad0b67f3b3ec62a3be8303c901bfbce7ead6707a67c7ce28f5fd2"
+    "date": "2026-12-15",
+    "sha256": "9d9f6854dc68d8c51b6ec0cab95fdd4768912c6466ab4763a37403d3b42b3952"
   },
   "/lotto-max-jackpot-cap-explained.html": {
-    "date": "2026-12-13",
-    "sha256": "b19f9b85e7b404b109f4f98fd3a1fe710fac58400f185f493304b62feee90f79"
+    "date": "2026-12-15",
+    "sha256": "60724718de1488738ac8e7dd92db552529a37f7fb876001c96ac6da27a87001c"
   },
   "/lotto-max-maxmillions-explained.html": {
-    "date": "2026-12-13",
-    "sha256": "102bf647010f20c837a51b8842eeae05d65ed36124fa2f46a6787096007fe99c"
+    "date": "2026-12-15",
+    "sha256": "4c9ab3a7df4b70d95daf179766abe093c87ac79454afa9534b2acc123f4ddc76"
   },
   "/lotto-max-results.html": {
     "date": "2026-12-15",
-    "sha256": "42cc97d6a1c08c55edfdec73d5ac1a76ecf0029efc25c432338dc13d8c3d88a2"
+    "sha256": "fb43863b60eb7e48258d4070d304ba471d1d547234de4ea43ac30eeb1db65b4d"
   },
   "/lotto-max-vs-649-vs-daily-grand.html": {
-    "date": "2026-12-13",
-    "sha256": "20a9867cc2560c95f2e1697a8c361a42b6cab83355a5163bf4d9148b5e5d9a78"
+    "date": "2026-12-15",
+    "sha256": "60bdd15510999e0080bf8c2d98c78df0d667be2e24e124cf343cff7be970ba0a"
   },
   "/lotto-odds-calculator.html": {
-    "date": "2026-12-13",
-    "sha256": "b361686680369188d20603aed11144e933c9227513158488f2ad6a5577364d39"
+    "date": "2026-12-15",
+    "sha256": "1fe26b076e747faa571ea2044b6e48cba70fa3a36c46bb4f241ae54373e56aab"
   },
   "/lump-sum-vs-annuity-canada.html": {
-    "date": "2026-12-13",
-    "sha256": "8c994658f2ac743fe3e5b3b06926e0ff085fd7c7bd01c4ce3ca1b6832ea95939"
+    "date": "2026-12-15",
+    "sha256": "4d07830cbf90b170c9f1b620c1545c188e05c6bdb7bfc6588b9ce60e36b6cc88"
   },
   "/privacy.html": {
-    "date": "2026-12-13",
-    "sha256": "b1a75895d7ced1746af83fe31b8621df41aa5c40564b33cbe38e4cb66bd04ef8"
+    "date": "2026-12-15",
+    "sha256": "723f970cf55372e8bf33dd5da868b3bb1b4238490439871f456da688c94b454e"
   },
   "/responsible-play.html": {
-    "date": "2026-12-13",
-    "sha256": "0ae58e9f686960c07b30dc268d3bf3bb0246acb012791085ceb81b72496133ba"
+    "date": "2026-12-15",
+    "sha256": "c2d5b21da55d08a8dbb39a265845311c3810e58725e96bb8edcbc63f34e93e76"
   },
   "/scratch-tickets-vs-lotto-draws-canada.html": {
-    "date": "2026-12-13",
-    "sha256": "87630bd95e2643f432a46b5bed49fe775b2951a1e047fab02cb0d82ac69ce0be"
+    "date": "2026-12-15",
+    "sha256": "e61b242cb0b6e796316c18659f02b26afa0defcff4d70f3e8aadcd54fa932ae9"
   },
   "/terms.html": {
-    "date": "2026-12-13",
-    "sha256": "e618ef2872a8e78e19b85e3e582d780fa3da1374e102a4bd1f93e13372b2de09"
+    "date": "2026-12-15",
+    "sha256": "d4ce38410370a2623ea1629a486dfaccd23c0e6ffd236fad74d3f800db5a3c6f"
   },
   "/unclaimed-lottery-prizes-canada.html": {
-    "date": "2026-12-13",
-    "sha256": "3b9ad714408a5365bb00ff7f8c982bff119adeae73191a1b49462330985f9bc5"
+    "date": "2026-12-15",
+    "sha256": "da940fa822f4f65cd79f91ce09eef9294c07d641b9112b7d0f2dffd920ae3e13"
   },
   "/who-runs-canadian-lotteries.html": {
-    "date": "2026-12-13",
-    "sha256": "9273a948ee45324509dbe363170e197289012e97b33f97da9d5b0c403f1fe7cf"
+    "date": "2026-12-15",
+    "sha256": "a499858c4c4d69851bf8e08c6945ef6217734b14c95ba3f266ca83144b41808c"
   }
 }

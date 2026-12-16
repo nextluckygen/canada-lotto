@@ -184,6 +184,21 @@
       "source": "/odds",
       "destination": "/lotto-odds-calculator.html#derivation",
       "statusCode": 301
+    },
+    {
+      "source": "/how-canada-lotto-works.html",
+      "destination": "/who-runs-canadian-lotteries.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-canada-lotto-works",
+      "destination": "/who-runs-canadian-lotteries.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-canada-lotto-works/",
+      "destination": "/who-runs-canadian-lotteries.html",
+      "statusCode": 301
     }
   ]
 }

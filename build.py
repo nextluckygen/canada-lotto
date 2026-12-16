@@ -132,7 +132,7 @@ GUIDES = [
     ("lump-sum-vs-annuity-canada", "Lump sum vs annuity: how Canadian lottery prizes are paid",
      "Why Lotto Max and 6/49 pay one tax-free cheque, how Daily Grand's for-life option works, and how the US differs.", "💵"),
     ("lotto-history-by-the-numbers", "44 years of Canadian lotto draws, by the numbers",
-     "What 4,462 Lotto 6/49 draws and 1,281 Lotto Max draws actually show, from 1982 to 2026. Facts, not forecasts.", "📜"),
+     "What 4,462 Lotto 6/49 draws and 1,281 Lotto Max draws (the archive up to October 2026) actually show, from 1982 to 2026. Facts, not forecasts.", "📜"),
     ("lotto-max-maxmillions-explained", "How Lotto Max, MaxPlus and MaxMillions work",
      "The 2026 Lotto Max format: four selections from 1–52, $100,000 MaxPlus prizes and $1 million MaxMillions draws.", "💰"),
     ("lotto-649-gold-ball-explained", "How the Lotto 6/49 Gold Ball draw works",
@@ -147,8 +147,6 @@ GUIDES = [
      "Advance-fee 'you won' messages, fake cheques, ticket-photo requests and number-selling schemes.", "🚨"),
     ("hot-cold-explained", "Why hot and cold numbers do not predict the next draw",
      "What a frequency table measures, and why short samples always look streaky.", "🌡️"),
-    ("how-canada-lotto-works", "Who runs Lotto 6/49 and Lotto Max in Canada",
-     "The Interprovincial Lottery Corporation, provincial operators and where this site fits.", "🍁"),
 ]
 
 TOOLS = [
@@ -936,10 +934,6 @@ GUIDE_TOOL_LINKS = {
         ("/lotto-max-results.html#stats", "Explore Lotto Max hot and cold numbers by window"),
         ("/lotto-649-results.html#stats", "Explore Lotto 6/49 number frequency since 1982"),
         ("/lotto-odds-calculator.html#derivation", "Where the Lotto Max and Lotto 6/49 odds come from")],
-    "how-canada-lotto-works": [
-        ("/lotto-max-results.html", "Lotto Max results and draw history since 2009"),
-        ("/lotto-649-results.html", "Lotto 6/49 results and draw history since 1982"),
-        ("/how-to-claim-lottery-prize-bc.html", "How to claim a prize in BC and Western Canada")],
     "biggest-canadian-lottery-wins": [
         ("/lotto-max-results.html", "Lotto Max results and draw history"),
         ("/unclaimed-lottery-prizes-canada.html", "Unclaimed prizes and ticket expiry")],
@@ -1028,9 +1022,12 @@ def render_content_page(slug, meta, body):
                   crumbs=crumbs, jsonld=jsonld, og_type=og_type)
 
 
-def guide_cards(heading_tag="h3"):
+HOME_GUIDE_COUNT = 6  # homepage shows a short selection; /guides.html lists every guide
+
+
+def guide_cards(heading_tag="h3", limit=None):
     cards = []
-    for i, (s, t, d, icon) in enumerate(GUIDES):
+    for i, (s, t, d, icon) in enumerate(GUIDES[:limit] if limit else GUIDES):
         top = TOP_CLASS[i % len(TOP_CLASS)]
         cards.append(f'<a href="/{s}.html" class="card lift {top}"><span class="text-2xl" aria-hidden="true">{icon}</span>'
                      f'<{heading_tag} class="font-display font-bold text-lg text-slate-900 leading-snug mt-1">{esc(t)}</{heading_tag}>'
@@ -1348,7 +1345,8 @@ def render_index(history, prep, today, jhist):
     <p class="kicker">Guides</p>
     <h2 id="guides-h" class="section-title mt-1">How the games really work</h2>
     <p class="text-sm muted mt-1">Written by NextGen, British Columbia. Facts checked against BCLC, WCLC, OLG, CRA and Canadian Anti-Fraud Centre pages.</p>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{guide_cards()}</div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">{guide_cards(limit=HOME_GUIDE_COUNT)}</div>
+    <p class="mt-4"><a href="/guides.html" class="font-bold">See all {len(GUIDES)} lotto guides →</a></p>
   </section>
 </div>
 {ad_slot("H3")}
