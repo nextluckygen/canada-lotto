@@ -1294,7 +1294,8 @@
     {"date":"Tuesday, December 01, 2026","numbers":[11,19,21,25,28,32,49],"bonus":18},
     {"date":"Friday, December 04, 2026","numbers":[20,22,24,36,38,44,45],"bonus":5,"jackpot":55000000,"maxmillions":4,"maxplus":55},
     {"date":"Tuesday, December 08, 2026","numbers":[2,4,13,24,25,41,42],"bonus":18,"jackpot":60000000,"maxmillions":6,"maxplus":60},
-    {"date":"Friday, December 11, 2026","numbers":[11,14,20,23,34,40,46],"bonus":42,"jackpot":65000000,"maxmillions":8,"maxplus":65}
+    {"date":"Friday, December 11, 2026","numbers":[11,14,20,23,34,40,46],"bonus":42,"jackpot":65000000,"maxmillions":8,"maxplus":65},
+    {"date":"Tuesday, December 15, 2026","numbers":[14,33,34,35,38,47,50],"bonus":7,"jackpot":70000000,"maxmillions":10,"maxplus":70}
   ],
   "lotto_649": [
     {"date":"Saturday, June 12, 1982","numbers":[3,11,12,14,41,43],"bonus":13},
@@ -5776,17 +5777,17 @@
   ],
   "upcoming": {
     "lotto_max": {
-      "date": "2026-12-15",
-      "jackpot": 70000000,
-      "maxmillions": 10,
-      "maxplus": 70,
-      "fetched": "2026-12-15"
+      "date": "2026-12-18",
+      "jackpot": 75000000,
+      "maxmillions": 12,
+      "maxplus": 75,
+      "fetched": "2026-12-16"
     },
     "lotto_649": {
       "date": "2026-12-16",
       "gold_ball_jackpot": 10000000,
       "balls_remaining": 30,
-      "fetched": "2026-12-15"
+      "fetched": "2026-12-16"
     }
   },
   "meta": {
@@ -5798,6 +5799,6 @@
       ],
       "note": "Cross-checked: both sources agree on all overlapping draws; draw counts match WCLC draw numbers."
     },
-    "last_checked": "2026-12-15T19:50-07:00"
+    "last_checked": "2026-12-16T10:49-07:00"
   }
 }
