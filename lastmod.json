@@ -1,7 +1,7 @@
 {
   "/": {
-    "date": "2026-12-24",
-    "sha256": "9782918198c8b17e82436bdd4aaca509abae1e9d2499a88caa6eca6bd59c72f6"
+    "date": "2026-12-25",
+    "sha256": "1532fa1744191e6095601e71e60cefe412f9a56fbadea47c920bff1dc84ada11"
   },
   "/about.html": {
     "date": "2026-12-24",
@@ -76,8 +76,8 @@
     "sha256": "04685b304fd532fc811fd3c1a1a3445e129c07e201ae569dd2468b57c0c23943"
   },
   "/lotto-649-results.html": {
-    "date": "2026-12-24",
-    "sha256": "0227bc67f4d1a765cf789df7e33b92b152cf72aa7033324436fe4b9d7a078839"
+    "date": "2026-12-25",
+    "sha256": "ad251327acd370e7d59826dd05bb43e64b5c26402b4e36929ef2276d6668548f"
   },
   "/lotto-history-by-the-numbers.html": {
     "date": "2026-12-24",
@@ -92,8 +92,8 @@
     "sha256": "145b46b7b13e083d684102d7acc5f8ef6d0e358be34a465ecddd6ebd012f649d"
   },
   "/lotto-max-results.html": {
-    "date": "2026-12-24",
-    "sha256": "833cbe7f0552067aa5ba684714299c68d4c3c33c4f14fbe4a50bdec5f89d6192"
+    "date": "2026-12-25",
+    "sha256": "3f42f40bdbc923580e163420b932e4daefc6117f9da09457aa833310443793a7"
   },
   "/lotto-max-vs-649-vs-daily-grand.html": {
     "date": "2026-12-24",
