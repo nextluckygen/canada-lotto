@@ -5788,13 +5788,13 @@
       "jackpot": 90000000,
       "maxmillions": 18,
       "maxplus": 90,
-      "fetched": "2026-12-27"
+      "fetched": "2026-12-28"
     },
     "lotto_649": {
       "date": "2026-12-30",
       "gold_ball_jackpot": 18000000,
       "balls_remaining": 26,
-      "fetched": "2026-12-27"
+      "fetched": "2026-12-28"
     }
   },
   "meta": {
@@ -5806,6 +5806,6 @@
       ],
       "note": "Cross-checked: both sources agree on all overlapping draws; draw counts match WCLC draw numbers."
     },
-    "last_checked": "2026-12-27T07:16-07:00"
+    "last_checked": "2026-12-28T10:32-07:00"
   }
 }
