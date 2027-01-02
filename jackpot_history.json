@@ -154,7 +154,7 @@
    "balls_remaining": 25,
    "first_seen": "2026-12-31",
    "gold_ball_jackpot": 20000000,
-   "last_seen": "2027-01-01"
+   "last_seen": "2027-01-02"
   }
  },
  "lotto_max": {
@@ -337,6 +337,13 @@
    "last_seen": "2027-01-01",
    "maxmillions": 0,
    "maxplus": 20
+  },
+  "2027-01-05": {
+   "first_seen": "2027-01-02",
+   "jackpot": 10000000,
+   "last_seen": "2027-01-02",
+   "maxmillions": 0,
+   "maxplus": 10
   }
  }
 }
